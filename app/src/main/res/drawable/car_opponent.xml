@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="80dp"
+    android:viewportWidth="48" android:viewportHeight="80">
+    <!-- A fixed vector asset, used in ImageViews; no Canvas or view movement. -->
+    <path android:fillColor="#101318" android:pathData="M2,15h10v16H2z M36,15h10v16H36z M2,55h10v18H2z M36,55h10v18H36z" />
+    <path android:fillColor="#B8BEC6" android:pathData="M8,22h32v4H8z M8,62h32v4H8z" />
+    <path android:fillColor="@color/opponent_blue" android:pathData="M20,3h8l3,29 7,13v23H10V45l7,-13z M7,10h34v6H7z M8,70h32v7H8z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M22,6h4v24h-4z M22,55h4v14h-4z" />
+    <path android:fillColor="#101318" android:pathData="M19,36h10v17H19z" />
+    <path android:fillColor="#FFD45D" android:pathData="M21,40h6v6h-6z" />
+</vector>

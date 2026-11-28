@@ -1,0 +1,9 @@
+<resources>
+    <color name="background">#141820</color>
+    <color name="road">#303640</color>
+    <color name="lane_line">#68717C</color>
+    <color name="text">#FFFFFF</color>
+    <color name="player_red">#EF3340</color>
+    <color name="button_background">#C62828</color>
+    <color name="opponent_blue">#45C5F5</color>
+</resources>

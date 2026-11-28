@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Formula Overtake</string>
+    <string name="game_title">Formula Overtake</string>
+    <string name="move_left">Left</string>
+    <string name="move_right">Right</string>
+    <string name="life">Life</string>
+    <string name="player_car">Your red racing car</string>
+    <string name="opponent_car">Opponent racing car</string>
+    <string name="crash">Crash! You lost a life</string>
+    <string name="crash_restart">Crash! No lives left - starting over</string>
+</resources>

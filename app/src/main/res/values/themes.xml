@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.FormulaOvertake" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/player_red</item>
+        <item name="colorOnPrimary">@color/text</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>

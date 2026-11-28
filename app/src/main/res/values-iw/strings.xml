@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Formula Overtake</string>
+    <string name="game_title">Formula Overtake</string>
+    <string name="move_left">שמאלה</string>
+    <string name="move_right">ימינה</string>
+    <string name="life">חיים</string>
+    <string name="player_car">מכונית המרוץ האדומה שלך</string>
+    <string name="opponent_car">מכונית מרוץ יריבה</string>
+    <string name="crash">התנגשות! איבדת חיים</string>
+    <string name="crash_restart">התנגשות! נגמרו החיים - מתחילים מחדש</string>
+</resources>
