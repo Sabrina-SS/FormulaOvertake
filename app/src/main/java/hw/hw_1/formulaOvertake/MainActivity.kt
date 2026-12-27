@@ -16,9 +16,12 @@ import com.google.android.material.button.MaterialButton
 import hw.hw_1.formulaOvertake.logic.GameManager
 import hw.hw_1.formulaOvertake.logic.RoadItem
 import hw.hw_1.formulaOvertake.utilities.Constants
+import hw.hw_1.formulaOvertake.utilities.SoundManager
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
+
+    private var soundManager: SoundManager? = null
     private lateinit var main_BTN_left: MaterialButton
     private lateinit var main_BTN_right: MaterialButton
     private lateinit var main_IMG_hearts: Array<AppCompatImageView>
@@ -33,13 +36,12 @@ class MainActivity : AppCompatActivity() {
 
     private val runnable = object : Runnable {
         override fun run() {
+            val previousCoins = gameManager.coins
             val crashed = gameManager.advanceRoad()
-            refreshUI()
-            if (crashed) showCrashToast()
+            handleGameUpdate(crashed, previousCoins)
             handler.postDelayed(this, Constants.Timer.DELAY)
         }
     }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -56,11 +58,16 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        soundManager = SoundManager(applicationContext)
         startTicking()
     }
 
     override fun onStop() {
         stopTicking()
+
+        soundManager?.release()
+        soundManager = null
+
         crashToast?.cancel()
         super.onStop()
     }
@@ -82,9 +89,24 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun movePlayer(direction: Int) {
+        val previousCoins = gameManager.coins
         val crashed = gameManager.movePlayer(direction)
+
+        handleGameUpdate(crashed, previousCoins)
+    }
+
+    private fun handleGameUpdate(
+        crashed: Boolean,
+        previousCoins: Int
+    ) {
         refreshUI()
-        if (crashed) showCrashToast()
+
+        if (crashed) {
+            soundManager?.playCrash()
+            showCrashToast()
+        } else if (gameManager.coins > previousCoins) {
+            soundManager?.playCoin()
+        }
     }
 
     private fun refreshUI() {
