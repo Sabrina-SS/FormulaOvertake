@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_BTN_right: MaterialButton
     private lateinit var main_IMG_hearts: Array<AppCompatImageView>
     private lateinit var main_IMG_player: Array<AppCompatImageView>
-    private lateinit var main_IMG_obstacles: Array<Array<AppCompatImageView>>
+    private lateinit var main_IMG_cells: Array<Array<AppCompatImageView>>
 
     private val handler = Handler(Looper.getMainLooper())
     private var crashToast: Toast? = null
@@ -82,24 +82,29 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshUI() {
-        for (row in main_IMG_obstacles.indices) {
-            for (col in main_IMG_obstacles[row].indices) {
-                main_IMG_obstacles[row][col].visibility =
-                    if (gameManager.hasObstacle(row, col)) View.VISIBLE
+        for (row in main_IMG_cells.indices) {
+            for (col in main_IMG_cells[row].indices) {
+                main_IMG_cells[row][col].visibility =
+                    if (gameManager.hasObstacle(row, col))
+                        View.VISIBLE
                     else
                         View.INVISIBLE
             }
         }
         main_IMG_player.forEachIndexed { index, car ->
-            car.visibility = if (index == gameManager.playerLane) View.VISIBLE
-            else
-                View.INVISIBLE
+            car.visibility =
+                if (index == gameManager.playerLane)
+                    View.VISIBLE
+                else
+                    View.INVISIBLE
 
         }
         main_IMG_hearts.forEachIndexed { index, heart ->
-            heart.visibility = if (index < gameManager.lives) View.VISIBLE
-            else
-                View.INVISIBLE
+            heart.visibility =
+                if (index < gameManager.lives)
+                    View.VISIBLE
+                else
+                    View.INVISIBLE
         }
     }
 
@@ -113,6 +118,27 @@ class MainActivity : AppCompatActivity() {
         crashToast?.show()
     }
 
+    private fun findImageByName(
+        name: String
+    ): AppCompatImageView {
+
+        val id = resources.getIdentifier(
+            name,
+            "id",
+            packageName
+        )
+
+        check(id != 0) {
+            "Unknown image ID: $name"
+        }
+
+        return checkNotNull(
+            findViewById<AppCompatImageView>(id)
+        ) {
+            "Image missing from activity_main: $name"
+        }
+    }
+
     private fun findViews() {
         main_BTN_left = findViewById(R.id.main_BTN_left)
         main_BTN_right = findViewById(R.id.main_BTN_right)
@@ -121,18 +147,14 @@ class MainActivity : AppCompatActivity() {
             findViewById(R.id.main_IMG_heart1),
             findViewById(R.id.main_IMG_heart2)
         )
-        main_IMG_player = arrayOf(
-            findViewById(R.id.main_IMG_player0),
-            findViewById(R.id.main_IMG_player1),
-            findViewById(R.id.main_IMG_player2)
-        )
-        main_IMG_obstacles = arrayOf(
-            arrayOf(findViewById(R.id.main_IMG_car00), findViewById(R.id.main_IMG_car01), findViewById(R.id.main_IMG_car02)),
-            arrayOf(findViewById(R.id.main_IMG_car10), findViewById(R.id.main_IMG_car11), findViewById(R.id.main_IMG_car12)),
-            arrayOf(findViewById(R.id.main_IMG_car20), findViewById(R.id.main_IMG_car21), findViewById(R.id.main_IMG_car22)),
-            arrayOf(findViewById(R.id.main_IMG_car30), findViewById(R.id.main_IMG_car31), findViewById(R.id.main_IMG_car32)),
-            arrayOf(findViewById(R.id.main_IMG_car40), findViewById(R.id.main_IMG_car41), findViewById(R.id.main_IMG_car42)),
-            arrayOf(findViewById(R.id.main_IMG_car50), findViewById(R.id.main_IMG_car51), findViewById(R.id.main_IMG_car52))
-        )
+        main_IMG_player = Array(Constants.GameLogic.COLS) { lane ->
+            findImageByName("main_IMG_player$lane")
+        }
+
+        main_IMG_cells = Array(Constants.GameLogic.ROWS) { row ->
+            Array(Constants.GameLogic.COLS) { lane ->
+                findImageByName("main_IMG_cell$row$lane")
+            }
+        }
     }
 }

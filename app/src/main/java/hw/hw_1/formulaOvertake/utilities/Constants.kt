@@ -2,8 +2,8 @@ package hw.hw_1.formulaOvertake.utilities
 
 object Constants {
     object GameLogic {
-        const val ROWS = 6
-        const val COLS = 3
+        const val ROWS = 10
+        const val COLS = 5
         const val LIVES = 3
     }
 

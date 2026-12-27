@@ -8,7 +8,7 @@ class GameManager(private val lifeCount: Int = Constants.GameLogic.LIVES) {
         BooleanArray(Constants.GameLogic.COLS)
     }
 
-    var playerLane: Int = 1
+    var playerLane: Int = Constants.GameLogic.COLS / 2
         private set
 
     var lives: Int = lifeCount
@@ -59,7 +59,7 @@ class GameManager(private val lifeCount: Int = Constants.GameLogic.LIVES) {
             }
         }
         lives = lifeCount
-        playerLane = 1
+        playerLane = Constants.GameLogic.COLS / 2
         createCar = true
     }
 }

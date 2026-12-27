@@ -105,7 +105,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car00"
+                    android:id="@+id/main_IMG_cell00"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -119,7 +119,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car01"
+                    android:id="@+id/main_IMG_cell01"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -133,29 +133,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car02"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="@dimen/car_padding"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="@string/opponent_car"
-                    android:visibility="invisible"
-                    app:srcCompat="@drawable/car_opponent" />
-            </RelativeLayout>
-        </androidx.appcompat.widget.LinearLayoutCompat>
-        <androidx.appcompat.widget.LinearLayoutCompat
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:orientation="horizontal"
-            app:divider="@drawable/lane_divider"
-            app:showDividers="middle">
-            <RelativeLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1">
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car10"
+                    android:id="@+id/main_IMG_cell02"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -169,7 +147,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car11"
+                    android:id="@+id/main_IMG_cell03"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -183,7 +161,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car12"
+                    android:id="@+id/main_IMG_cell04"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -205,7 +183,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car20"
+                    android:id="@+id/main_IMG_cell10"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -219,7 +197,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car21"
+                    android:id="@+id/main_IMG_cell11"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -233,29 +211,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car22"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="@dimen/car_padding"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="@string/opponent_car"
-                    android:visibility="invisible"
-                    app:srcCompat="@drawable/car_opponent" />
-            </RelativeLayout>
-        </androidx.appcompat.widget.LinearLayoutCompat>
-        <androidx.appcompat.widget.LinearLayoutCompat
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:orientation="horizontal"
-            app:divider="@drawable/lane_divider"
-            app:showDividers="middle">
-            <RelativeLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1">
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car30"
+                    android:id="@+id/main_IMG_cell12"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -269,7 +225,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car31"
+                    android:id="@+id/main_IMG_cell13"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -283,7 +239,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car32"
+                    android:id="@+id/main_IMG_cell14"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -305,7 +261,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car40"
+                    android:id="@+id/main_IMG_cell20"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -319,7 +275,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car41"
+                    android:id="@+id/main_IMG_cell21"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -333,7 +289,35 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car42"
+                    android:id="@+id/main_IMG_cell22"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell23"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell24"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -355,7 +339,475 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car50"
+                    android:id="@+id/main_IMG_cell30"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell31"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell32"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell33"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell34"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            app:divider="@drawable/lane_divider"
+            app:showDividers="middle">
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell40"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell41"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell42"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell43"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell44"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            app:divider="@drawable/lane_divider"
+            app:showDividers="middle">
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell50"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell51"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell52"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell53"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell54"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            app:divider="@drawable/lane_divider"
+            app:showDividers="middle">
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell60"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell61"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell62"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell63"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell64"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            app:divider="@drawable/lane_divider"
+            app:showDividers="middle">
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell70"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell71"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell72"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell73"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell74"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            app:divider="@drawable/lane_divider"
+            app:showDividers="middle">
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell80"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell81"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell82"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell83"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell84"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+            </RelativeLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            app:divider="@drawable/lane_divider"
+            app:showDividers="middle">
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell90"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -378,7 +830,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car51"
+                    android:id="@+id/main_IMG_cell91"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -393,14 +845,15 @@
                     android:padding="@dimen/car_padding"
                     android:scaleType="fitCenter"
                     android:contentDescription="@string/player_car"
-                    android:visibility="visible"
+                    android:visibility="invisible"
                     app:srcCompat="@drawable/car_player" />
             </RelativeLayout>
-            <RelativeLayout android:layout_width="0dp"
+            <RelativeLayout
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1">
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/main_IMG_car52"
+                    android:id="@+id/main_IMG_cell92"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
@@ -410,6 +863,52 @@
                     app:srcCompat="@drawable/car_opponent" />
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/main_IMG_player2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/player_car"
+                    android:visibility="visible"
+                    app:srcCompat="@drawable/car_player" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell93"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_player3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/player_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_player" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_cell94"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/car_padding"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/opponent_car"
+                    android:visibility="invisible"
+                    app:srcCompat="@drawable/car_opponent" />
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/main_IMG_player4"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/car_padding"
