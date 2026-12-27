@@ -11,4 +11,19 @@
     <string name="coin">מטבע</string>
     <string name="coins_count">מטבעות: %1$d</string>
     <string name="distance_meters">מרחק: %1$d מ׳</string>
+
+    <!-- Menu -->
+    <string name="menu_choose">בחירת מצב משחק</string>
+    <string name="menu_slow">מרוץ איטי · כפתורים</string>
+    <string name="menu_fast">מרוץ מהיר · כפתורים</string>
+    <string name="menu_sensor">מרוץ בהטיה</string>
+    <string name="menu_scores">טבלת שיאים</string>
+    <string name="tilt_help">הטיה לצדדים מחליפה נתיב. הטיה קדימה או אחורה משנה מהירות.</string>
+
+    <!-- Sensor -->
+    <string name="no_sensor">החיישן לא זמין. המשחק עבר למצב איטי עם כפתורים.</string>
+
+    <!-- Leaderboard -->
+    <string name="no_scores">בסיום המרוץ הראשון תופיע כאן התוצאה שלך.</string>
+    <string name="score_row">%1$d.   %2$d מ׳    ·    %3$d מטבעות</string>
 </resources>

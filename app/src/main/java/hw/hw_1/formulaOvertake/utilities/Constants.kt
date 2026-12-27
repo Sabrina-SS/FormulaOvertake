@@ -9,8 +9,4 @@ object Constants {
         const val METERS_PER_TICK = 10
         const val COIN_INTERVAL = 4
     }
-
-    object Timer {
-        const val DELAY = 600L
-    }
 }

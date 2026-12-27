@@ -11,4 +11,19 @@
     <string name="coin">Coin</string>
     <string name="coins_count">Coins: %1$d</string>
     <string name="distance_meters">Distance: %1$d m</string>
+
+    <!-- Menu -->
+    <string name="menu_choose">Choose your race</string>
+    <string name="menu_slow">Slow race · Buttons</string>
+    <string name="menu_fast">Fast race · Buttons</string>
+    <string name="menu_sensor">Tilt race</string>
+    <string name="menu_scores">Leaderboard</string>
+    <string name="tilt_help">Tilt left and right to steer. Tilt forward or back to change speed.</string>
+
+    <!-- Sensor -->
+    <string name="no_sensor">No sensor detected. Slow button mode is active.</string>
+
+    <!-- Leaderboard -->
+    <string name="no_scores">Finish a race to record your first result.</string>
+    <string name="score_row">%1$d.   %2$d m    ·    %3$d coins</string>
 </resources>

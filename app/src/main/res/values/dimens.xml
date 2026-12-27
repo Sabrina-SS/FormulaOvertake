@@ -1,8 +1,27 @@
 <resources>
+    <!-- Game -->
     <dimen name="default_margin">16dp</dimen>
     <dimen name="small_margin">8dp</dimen>
     <dimen name="heart_size">28dp</dimen>
     <dimen name="title_size">18sp</dimen>
     <dimen name="car_padding">4dp</dimen>
     <dimen name="button_height">64dp</dimen>
+
+    <!-- Menu -->
+    <dimen name="menu_title_size">34sp</dimen>
+    <dimen name="menu_car_padding">24dp</dimen>
+    <dimen name="menu_button_text">18sp</dimen>
+    <dimen name="menu_button_radius">16dp</dimen>
+    <dimen name="menu_button_inset">6dp</dimen>
+    <dimen name="menu_help_size">16sp</dimen>
+    <dimen name="menu_stroke">1dp</dimen>
+    <dimen name="menu_side_margin">28dp</dimen>
+    <dimen name="menu_track_height">236dp</dimen>
+    <dimen name="menu_button_height">78dp</dimen>
+    <dimen name="menu_section_gap">24dp</dimen>
+    <dimen name="menu_choose_size">21sp</dimen>
+    <dimen name="menu_help_margin">48dp</dimen>
+
 </resources>
+
+

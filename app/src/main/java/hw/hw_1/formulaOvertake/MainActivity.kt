@@ -17,9 +17,11 @@ import hw.hw_1.formulaOvertake.logic.GameManager
 import hw.hw_1.formulaOvertake.logic.RoadItem
 import hw.hw_1.formulaOvertake.utilities.Constants
 import hw.hw_1.formulaOvertake.utilities.SoundManager
+import hw.hw_1.formulaOvertake.logic.GameMode
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
+    private lateinit var gameMode: GameMode
 
     private var soundManager: SoundManager? = null
     private lateinit var main_BTN_left: MaterialButton
@@ -39,8 +41,7 @@ class MainActivity : AppCompatActivity() {
             val previousCoins = gameManager.coins
             val crashed = gameManager.advanceRoad()
             handleGameUpdate(crashed, previousCoins)
-            handler.postDelayed(this, Constants.Timer.DELAY)
-        }
+            handler.postDelayed(this, gameMode.delayMs)        }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,6 +54,11 @@ class MainActivity : AppCompatActivity() {
         }
         findViews()
         gameManager = GameManager(main_IMG_hearts.size)
+
+        gameMode = GameMode.fromName(
+            intent.getStringExtra(GameMode.EXTRA_MODE)
+        )
+
         initViews()
     }
 
@@ -75,7 +81,7 @@ class MainActivity : AppCompatActivity() {
     private fun startTicking() {
         // Prevent duplicate timers when returning to this screen.
         handler.removeCallbacks(runnable)
-        handler.postDelayed(runnable, Constants.Timer.DELAY)
+        handler.postDelayed(runnable, gameMode.delayMs)
     }
 
     private fun stopTicking() {
