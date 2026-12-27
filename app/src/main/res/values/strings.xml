@@ -8,4 +8,7 @@
     <string name="opponent_car">Opponent racing car</string>
     <string name="crash">Crash! You lost a life</string>
     <string name="crash_restart">Crash! No lives left - starting over</string>
+    <string name="coin">Coin</string>
+    <string name="coins_count">Coins: %1$d</string>
+    <string name="distance_meters">Distance: %1$d m</string>
 </resources>

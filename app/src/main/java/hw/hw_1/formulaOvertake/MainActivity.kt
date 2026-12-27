@@ -4,14 +4,17 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import android.annotation.SuppressLint
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import hw.hw_1.formulaOvertake.logic.GameManager
+import hw.hw_1.formulaOvertake.logic.RoadItem
 import hw.hw_1.formulaOvertake.utilities.Constants
 
 class MainActivity : AppCompatActivity() {
@@ -22,12 +25,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_IMG_player: Array<AppCompatImageView>
     private lateinit var main_IMG_cells: Array<Array<AppCompatImageView>>
 
+    private lateinit var main_LBL_coins: TextView
+    private lateinit var main_LBL_distance: TextView
+
     private val handler = Handler(Looper.getMainLooper())
     private var crashToast: Toast? = null
 
     private val runnable = object : Runnable {
         override fun run() {
-            val crashed = gameManager.advanceObstacles()
+            val crashed = gameManager.advanceRoad()
             refreshUI()
             if (crashed) showCrashToast()
             handler.postDelayed(this, Constants.Timer.DELAY)
@@ -82,13 +88,39 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshUI() {
+
+        main_LBL_coins.text =
+            getString(R.string.coins_count, gameManager.coins)
+
+        main_LBL_distance.text =
+            getString(R.string.distance_meters, gameManager.distanceMeters)
+
         for (row in main_IMG_cells.indices) {
             for (col in main_IMG_cells[row].indices) {
-                main_IMG_cells[row][col].visibility =
-                    if (gameManager.hasObstacle(row, col))
-                        View.VISIBLE
-                    else
-                        View.INVISIBLE
+
+                val cell = main_IMG_cells[row][col]
+                val item = gameManager.itemAt(row, col)
+
+                when (item) {
+
+                    RoadItem.EMPTY -> {
+                        cell.visibility = View.INVISIBLE
+                    }
+
+                    RoadItem.CAR -> {
+                        cell.setImageResource(R.drawable.car_opponent)
+                        cell.contentDescription =
+                            getString(R.string.opponent_car)
+                        cell.visibility = View.VISIBLE
+                    }
+
+                    RoadItem.COIN -> {
+                        cell.setImageResource(R.drawable.coin)
+                        cell.contentDescription =
+                            getString(R.string.coin)
+                        cell.visibility = View.VISIBLE
+                    }
+                }
             }
         }
         main_IMG_player.forEachIndexed { index, car ->
@@ -97,7 +129,6 @@ class MainActivity : AppCompatActivity() {
                     View.VISIBLE
                 else
                     View.INVISIBLE
-
         }
         main_IMG_hearts.forEachIndexed { index, heart ->
             heart.visibility =
@@ -118,22 +149,19 @@ class MainActivity : AppCompatActivity() {
         crashToast?.show()
     }
 
+    @SuppressLint("DiscouragedApi")
     private fun findImageByName(
         name: String
     ): AppCompatImageView {
 
-        val id = resources.getIdentifier(
-            name,
-            "id",
-            packageName
-        )
+        val id = resources.getIdentifier(name, "id", packageName)
 
         check(id != 0) {
             "Unknown image ID: $name"
         }
 
         return checkNotNull(
-            findViewById<AppCompatImageView>(id)
+            findViewById(id)
         ) {
             "Image missing from activity_main: $name"
         }
@@ -147,6 +175,8 @@ class MainActivity : AppCompatActivity() {
             findViewById(R.id.main_IMG_heart1),
             findViewById(R.id.main_IMG_heart2)
         )
+        main_LBL_coins = findViewById(R.id.main_LBL_coins)
+        main_LBL_distance = findViewById(R.id.main_LBL_distance)
         main_IMG_player = Array(Constants.GameLogic.COLS) { lane ->
             findImageByName("main_IMG_player$lane")
         }

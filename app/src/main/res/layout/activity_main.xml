@@ -83,11 +83,44 @@
             app:iconTint="@android:color/white"/>
     </androidx.appcompat.widget.LinearLayoutCompat>
 
+    <LinearLayout
+        android:id="@+id/main_LAY_stats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/main_LAY_header"
+        android:layout_marginHorizontal="@dimen/default_margin"
+        android:layout_marginBottom="@dimen/small_margin"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/main_LBL_coins"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawableStart="@drawable/coin"
+            android:gravity="center_vertical|start"
+            android:textColor="#FFD451"
+            android:textStyle="bold"
+            tools:text="Coins: 12" />
+
+        <TextView
+            android:id="@+id/main_LBL_distance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:textColor="@color/text"
+            android:textStyle="bold"
+            tools:text="Distance: 350 m" />
+
+    </LinearLayout>
+
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/main_LAY_road"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/main_LAY_header"
+        android:layout_below="@id/main_LAY_stats"
         android:layout_above="@id/main_LAY_controls"
         android:layout_marginHorizontal="@dimen/default_margin"
         android:background="@color/road"
