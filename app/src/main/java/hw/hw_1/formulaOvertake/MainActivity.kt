@@ -19,6 +19,8 @@ import hw.hw_1.formulaOvertake.utilities.Constants
 import hw.hw_1.formulaOvertake.utilities.SoundManager
 import hw.hw_1.formulaOvertake.utilities.TiltController
 import hw.hw_1.formulaOvertake.logic.GameMode
+import hw.hw_1.formulaOvertake.models.Score
+import hw.hw_1.formulaOvertake.utilities.ScoreManager
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
@@ -146,14 +148,29 @@ class MainActivity : AppCompatActivity() {
         crashed: Boolean,
         previousCoins: Int
     ) {
-        refreshUI()
-
         if (crashed) {
             soundManager?.playCrash()
+
+            if (gameManager.isGameOver) {
+                saveScore()
+                gameManager.resetGame()
+            }
             showCrashToast()
+
         } else if (gameManager.coins > previousCoins) {
             soundManager?.playCoin()
         }
+        refreshUI()
+    }
+
+    private fun saveScore() {
+
+        val score = Score(
+            distanceMeters = gameManager.distanceMeters,
+            coins = gameManager.coins
+        )
+
+        ScoreManager.getInstance().addScore(score)
     }
 
     private fun refreshUI() {

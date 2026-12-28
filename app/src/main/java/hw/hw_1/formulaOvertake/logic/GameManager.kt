@@ -24,6 +24,9 @@ class GameManager(private val lifeCount: Int = GameLogic.LIVES) {
     val distanceMeters: Int
         get() = ticks * GameLogic.METERS_PER_TICK
 
+    val isGameOver: Boolean
+        get() = lives == 0
+
     fun itemAt(row: Int, col: Int): RoadItem = road[row][col]
 
     fun movePlayer(direction: Int): Boolean {
@@ -76,16 +79,12 @@ class GameManager(private val lifeCount: Int = GameLogic.LIVES) {
 
             RoadItem.CAR -> {
                 lives--
-
-                if (lives == 0)
-                    resetGame()
-
                 return true
             }
         }
     }
 
-    private fun resetGame() {
+    fun resetGame() {
         for (row in road.indices) {
             for (col in road[row].indices) {
                 road[row][col] = RoadItem.EMPTY

@@ -35,4 +35,4 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
-}
+    implementation(libs.gson)}
