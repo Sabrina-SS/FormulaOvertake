@@ -17,13 +17,17 @@ import hw.hw_1.formulaOvertake.logic.GameManager
 import hw.hw_1.formulaOvertake.logic.RoadItem
 import hw.hw_1.formulaOvertake.utilities.Constants
 import hw.hw_1.formulaOvertake.utilities.SoundManager
+import hw.hw_1.formulaOvertake.utilities.TiltController
 import hw.hw_1.formulaOvertake.logic.GameMode
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
     private lateinit var gameMode: GameMode
-
+    private var tiltController: TiltController? = null
     private var soundManager: SoundManager? = null
+
+    private val delayMs: Long
+        get() = tiltController?.delayMs ?: gameMode.delayMs
     private lateinit var main_BTN_left: MaterialButton
     private lateinit var main_BTN_right: MaterialButton
     private lateinit var main_IMG_hearts: Array<AppCompatImageView>
@@ -41,36 +45,74 @@ class MainActivity : AppCompatActivity() {
             val previousCoins = gameManager.coins
             val crashed = gameManager.advanceRoad()
             handleGameUpdate(crashed, previousCoins)
-            handler.postDelayed(this, gameMode.delayMs)        }
+            handler.postDelayed(this, delayMs)
+        }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main))
+        { v, insets -> val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
             insets
         }
+
         findViews()
         gameManager = GameManager(main_IMG_hearts.size)
-
         gameMode = GameMode.fromName(
             intent.getStringExtra(GameMode.EXTRA_MODE)
         )
 
+        if (gameMode == GameMode.SENSOR) {
+            tiltController = TiltController(applicationContext, ::movePlayer)
+        }
         initViews()
     }
 
     override fun onStart() {
         super.onStart()
         soundManager = SoundManager(applicationContext)
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        if (tiltController?.start() == false) {
+            tiltController = null
+            gameMode = GameMode.BUTTONS_SLOW
+            Toast.makeText(this, R.string.no_sensor, Toast.LENGTH_LONG).show()
+        }
+
+        main_BTN_left.visibility =
+            if (gameMode == GameMode.SENSOR)
+                View.INVISIBLE
+            else
+                View.VISIBLE
+
+        main_BTN_right.visibility =
+            if (gameMode == GameMode.SENSOR)
+                View.INVISIBLE
+            else
+                View.VISIBLE
+
         startTicking()
     }
 
-    override fun onStop() {
+    override fun onPause() {
         stopTicking()
+        tiltController?.stop()
 
+        super.onPause()
+    }
+
+    override fun onStop() {
         soundManager?.release()
         soundManager = null
 
@@ -79,9 +121,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startTicking() {
-        // Prevent duplicate timers when returning to this screen.
         handler.removeCallbacks(runnable)
-        handler.postDelayed(runnable, gameMode.delayMs)
+        handler.postDelayed(runnable, delayMs)
     }
 
     private fun stopTicking() {
