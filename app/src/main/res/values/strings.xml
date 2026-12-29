@@ -39,6 +39,4 @@
     <string name="scores_empty">No scores yet</string>
     <string name="scores_no_location">Location unavailable for this score</string>
     <string name="score_distance_value">%1$d m</string>
-    <string name="map_select_score">Select a score to view its location</string>
-    <string name="map_coordinates">%1$.5f, %2$.5f</string>
 </resources>
