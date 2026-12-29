@@ -1,17 +1,24 @@
+# Gradle and Kotlin
 .gradle/
 .kotlin/
-.idea/
-local.properties
 **/build/
+
+# Android Studio
+.idea/
 *.iml
-.DS_Store
 captures/
+
+# Local configuration and Google Maps API Key
+local.properties
 secrets.properties
 
+# Signing keys
 keystore.properties
 key.properties
-
 *.jks
 *.keystore
 *.p12
 *.pfx
+
+# System files
+.DS_Store
