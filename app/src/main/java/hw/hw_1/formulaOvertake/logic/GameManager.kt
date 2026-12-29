@@ -83,16 +83,4 @@ class GameManager(private val lifeCount: Int = GameLogic.LIVES) {
             }
         }
     }
-
-    fun resetGame() {
-        for (row in road.indices) {
-            for (col in road[row].indices) {
-                road[row][col] = RoadItem.EMPTY
-            }
-        }
-        lives = lifeCount
-        playerLane = GameLogic.COLS / 2
-        coins = 0
-        ticks = 0
-    }
 }

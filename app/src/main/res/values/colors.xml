@@ -6,4 +6,14 @@
     <color name="player_red">#EF3340</color>
     <color name="button_background">#C62828</color>
     <color name="opponent_blue">#45C5F5</color>
+
+    <!-- Leaderboard -->
+    <color name="leaderboard_background">#14171F</color>
+    <color name="leaderboard_header">#313640</color>
+    <color name="leaderboard_divider">#414650</color>
+    <color name="leaderboard_selected">#393321</color>
+    <color name="leaderboard_selected_text">#FFD54F</color>
+    <color name="leaderboard_text">#FFFFFF</color>
+    <color name="leaderboard_accent">#EF3340</color>
+    <color name="leaderboard_map_background">#202A38</color>
 </resources>

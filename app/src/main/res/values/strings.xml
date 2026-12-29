@@ -7,7 +7,6 @@
     <string name="player_car">Your red racing car</string>
     <string name="opponent_car">Opponent racing car</string>
     <string name="crash">Crash! You lost a life</string>
-    <string name="crash_restart">Crash! No lives left - starting over</string>
     <string name="coin">Coin</string>
     <string name="coins_count">Coins: %1$d</string>
     <string name="distance_meters">Distance: %1$d m</string>
@@ -26,4 +25,20 @@
     <!-- Leaderboard -->
     <string name="no_scores">Finish a race to record your first result.</string>
     <string name="score_row">%1$d.   %2$d m    ·    %3$d coins</string>
+
+    <!-- Leaderboard -->
+    <string name="leaderboard_title">LEADERBOARD</string>
+    <string name="leaderboard_back">Back to menu</string>
+    <string name="leaderboard_stripes" translatable="false">///</string>
+
+    <!-- Scores table -->
+    <string name="scores_rank">Rank</string>
+    <string name="scores_distance">Distance</string>
+    <string name="scores_coins">Coins</string>
+    <string name="scores_points">Points</string>
+    <string name="scores_empty">No scores yet</string>
+    <string name="scores_no_location">Location unavailable for this score</string>
+    <string name="score_distance_value">%1$d m</string>
+    <string name="map_select_score">Select a score to view its location</string>
+    <string name="map_coordinates">%1$.5f, %2$.5f</string>
 </resources>

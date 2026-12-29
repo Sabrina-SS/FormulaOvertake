@@ -47,7 +47,8 @@ class ScoreManager private constructor(context: Context) {
         ).toList()
     }
 
-    fun addScore(score: Score) {
+    fun addScore(score: Score): Boolean {
+
         val scores = getScores().toMutableList()
 
         scores.add(score)
@@ -56,7 +57,30 @@ class ScoreManager private constructor(context: Context) {
             .sortedByDescending { it.points }
             .take(Constants.Scores.MAX_SCORES)
 
+        if (score !in topScores)
+            return false
         saveScores(topScores)
+        return true
+    }
+
+    fun updateScoreLocation(
+        scoreId: String,
+        latitude: Double,
+        longitude: Double
+    ) {
+        val scores = getScores().toMutableList()
+
+        val index = scores.indexOfFirst {
+            it.id == scoreId
+        }
+        if (index == -1)
+            return
+
+        scores[index] = scores[index].copy(
+            latitude = latitude,
+            longitude = longitude
+        )
+        saveScores(scores)
     }
 
     private fun saveScores(scores: List<Score>) {

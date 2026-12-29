@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layoutDirection="ltr"
+    tools:layout_height="44dp"
+    tools:background="@color/leaderboard_background">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/row_LBL_rank"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/leaderboard_text"
+        android:textSize="@dimen/scores_row_text_size"
+        android:textStyle="bold"
+        tools:text="1" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/row_LBL_distance"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.5"
+        android:gravity="center"
+        android:textColor="@color/leaderboard_text"
+        android:textSize="@dimen/scores_row_text_size"
+        tools:text="1820 m" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/row_LBL_coins"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/leaderboard_text"
+        android:textSize="@dimen/scores_row_text_size"
+        tools:text="9" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/row_LBL_points"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:gravity="center"
+        android:textColor="@color/leaderboard_text"
+        android:textSize="@dimen/scores_row_text_size"
+        android:textStyle="bold"
+        tools:text="2270" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

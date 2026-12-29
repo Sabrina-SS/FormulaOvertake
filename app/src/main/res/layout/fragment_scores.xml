@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layoutDirection="ltr"
+    android:background="@color/leaderboard_background">
+
+    <!-- Table Header -->
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/scores_header_height"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/scores_header_background">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/scores_rank"
+            android:textColor="@color/leaderboard_text"
+            android:textSize="@dimen/scores_header_text_size"
+            android:textStyle="bold" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.5"
+            android:gravity="center"
+            android:text="@string/scores_distance"
+            android:textColor="@color/leaderboard_text"
+            android:textSize="@dimen/scores_header_text_size"
+            android:textStyle="bold" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/scores_coins"
+            android:textColor="@color/leaderboard_text"
+            android:textSize="@dimen/scores_header_text_size"
+            android:textStyle="bold" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.2"
+            android:gravity="center"
+            android:text="@string/scores_points"
+            android:textColor="@color/leaderboard_text"
+            android:textSize="@dimen/scores_header_text_size"
+            android:textStyle="bold" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <!-- Scores Rows -->
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/scores_LAYOUT_rows"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        app:divider="@drawable/scores_divider"
+        app:showDividers="middle">
+
+        <include
+            android:id="@+id/scores_ROW_0"
+            layout="@layout/score_row" />
+
+        <include
+            android:id="@+id/scores_ROW_1"
+            layout="@layout/score_row" />
+
+        <include
+            android:id="@+id/scores_ROW_2"
+            layout="@layout/score_row" />
+
+        <include
+            android:id="@+id/scores_ROW_3"
+            layout="@layout/score_row" />
+
+        <include
+            android:id="@+id/scores_ROW_4"
+            layout="@layout/score_row" />
+
+        <include
+            android:id="@+id/scores_ROW_5"
+            layout="@layout/score_row" />
+
+        <include
+            android:id="@+id/scores_ROW_6"
+            layout="@layout/score_row" />
+
+        <include
+            android:id="@+id/scores_ROW_7"
+            layout="@layout/score_row" />
+
+        <include
+            android:id="@+id/scores_ROW_8"
+            layout="@layout/score_row" />
+
+        <include
+            android:id="@+id/scores_ROW_9"
+            layout="@layout/score_row" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <!-- Empty Scores Message -->
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/scores_LBL_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/scores_empty"
+        android:textColor="@color/leaderboard_text"
+        android:textSize="@dimen/scores_row_text_size"
+        android:visibility="gone"
+        tools:visibility="gone" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

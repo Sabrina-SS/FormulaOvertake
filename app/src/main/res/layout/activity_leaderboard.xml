@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/leaderboard"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/leaderboard_background"
+    android:orientation="vertical"
+    android:layoutDirection="ltr"
+    tools:context=".LeaderboardActivity">
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="@dimen/leaderboard_screen_padding">
+
+        <!-- Header -->
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/leaderboard_title_height"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/leaderboard_BTN_back"
+                android:layout_width="@dimen/leaderboard_back_size"
+                android:layout_height="@dimen/leaderboard_back_size"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/leaderboard_back"
+                android:padding="@dimen/leaderboard_back_padding"
+                app:srcCompat="@drawable/arrow_left"
+                app:tint="@color/leaderboard_text" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/leaderboard_LBL_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/leaderboard_title"
+                android:textColor="@color/leaderboard_text"
+                android:textSize="@dimen/leaderboard_title_size"
+                android:textStyle="bold|italic" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="@dimen/leaderboard_back_size"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="@string/leaderboard_stripes"
+                android:textColor="@color/leaderboard_accent"
+                android:textSize="@dimen/leaderboard_title_size"
+                android:textStyle="bold|italic" />
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <!-- Scores Fragment -->
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/leaderboard_FRAME_scores"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="6"
+            tools:layout="@layout/fragment_scores" />
+
+        <!-- Map Fragment -->
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/leaderboard_FRAME_map"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/leaderboard_section_spacing"
+            android:layout_weight="4"
+            tools:layout="@layout/fragment_map" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+</androidx.appcompat.widget.LinearLayoutCompat>

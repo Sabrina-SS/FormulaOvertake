@@ -1,5 +1,7 @@
 package hw.hw_1.formulaOvertake
 
+import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -7,24 +9,25 @@ import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import android.annotation.SuppressLint
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import hw.hw_1.formulaOvertake.logic.GameManager
+import hw.hw_1.formulaOvertake.logic.GameMode
 import hw.hw_1.formulaOvertake.logic.RoadItem
+import hw.hw_1.formulaOvertake.models.Score
 import hw.hw_1.formulaOvertake.utilities.Constants
+import hw.hw_1.formulaOvertake.utilities.LocationHelper
+import hw.hw_1.formulaOvertake.utilities.ScoreManager
 import hw.hw_1.formulaOvertake.utilities.SoundManager
 import hw.hw_1.formulaOvertake.utilities.TiltController
-import hw.hw_1.formulaOvertake.logic.GameMode
-import hw.hw_1.formulaOvertake.models.Score
-import hw.hw_1.formulaOvertake.utilities.ScoreManager
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
     private lateinit var gameMode: GameMode
+    private lateinit var locationHelper: LocationHelper
     private var tiltController: TiltController? = null
     private var soundManager: SoundManager? = null
 
@@ -47,16 +50,20 @@ class MainActivity : AppCompatActivity() {
             val previousCoins = gameManager.coins
             val crashed = gameManager.advanceRoad()
             handleGameUpdate(crashed, previousCoins)
-            handler.postDelayed(this, delayMs)
+            if (!gameManager.isGameOver) {
+                handler.postDelayed(this, delayMs)
+            }
         }
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main))
-        { v, insets -> val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+        { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
                 systemBars.left,
                 systemBars.top,
@@ -68,6 +75,8 @@ class MainActivity : AppCompatActivity() {
 
         findViews()
         gameManager = GameManager(main_IMG_hearts.size)
+        locationHelper = LocationHelper(applicationContext)
+
         gameMode = GameMode.fromName(
             intent.getStringExtra(GameMode.EXTRA_MODE)
         )
@@ -138,9 +147,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun movePlayer(direction: Int) {
+        if (gameManager.isGameOver)
+            return
+
         val previousCoins = gameManager.coins
         val crashed = gameManager.movePlayer(direction)
-
         handleGameUpdate(crashed, previousCoins)
     }
 
@@ -152,8 +163,8 @@ class MainActivity : AppCompatActivity() {
             soundManager?.playCrash()
 
             if (gameManager.isGameOver) {
-                saveScore()
-                gameManager.resetGame()
+                gameOver()
+                return
             }
             showCrashToast()
 
@@ -163,6 +174,21 @@ class MainActivity : AppCompatActivity() {
         refreshUI()
     }
 
+    private fun gameOver() {
+        stopTicking()
+        tiltController?.stop()
+
+        saveScore()
+
+        val intent = Intent(
+            this,
+            LeaderboardActivity::class.java
+        )
+
+        startActivity(intent)
+        finish()
+    }
+
     private fun saveScore() {
 
         val score = Score(
@@ -170,7 +196,25 @@ class MainActivity : AppCompatActivity() {
             coins = gameManager.coins
         )
 
-        ScoreManager.getInstance().addScore(score)
+        val scoreManager = ScoreManager.getInstance()
+
+        val isTopScore = scoreManager.addScore(score)
+
+        if (!isTopScore)
+            return
+
+        val scoreId = score.id ?: return
+
+        locationHelper.getCurrentLocation { location ->
+
+            if (location != null) {
+                scoreManager.updateScoreLocation(
+                    scoreId,
+                    location.latitude,
+                    location.longitude
+                )
+            }
+        }
     }
 
     private fun refreshUI() {
@@ -226,12 +270,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showCrashToast() {
-        val message = if (gameManager.lives == main_IMG_hearts.size)
-            R.string.crash_restart
-        else
-            R.string.crash
         crashToast?.cancel()
-        crashToast = Toast.makeText(this, message, Toast.LENGTH_SHORT)
+
+        crashToast = Toast.makeText(
+            this,
+            R.string.crash,
+            Toast.LENGTH_SHORT
+        )
         crashToast?.show()
     }
 

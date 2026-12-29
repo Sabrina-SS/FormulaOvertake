@@ -22,6 +22,21 @@
     <dimen name="menu_choose_size">21sp</dimen>
     <dimen name="menu_help_margin">48dp</dimen>
 
+    <!-- Leaderboard -->
+    <dimen name="leaderboard_screen_padding">16dp</dimen>
+    <dimen name="leaderboard_title_size">28sp</dimen>
+    <dimen name="leaderboard_title_height">72dp</dimen>
+    <dimen name="leaderboard_back_size">48dp</dimen>
+    <dimen name="leaderboard_back_padding">12dp</dimen>
+    <dimen name="leaderboard_section_spacing">16dp</dimen>
+
+    <!-- Scores table -->
+    <dimen name="scores_header_height">40dp</dimen>
+    <dimen name="scores_header_text_size">15sp</dimen>
+    <dimen name="scores_row_text_size">17sp</dimen>
+    <dimen name="scores_divider_height">1dp</dimen>
+    <dimen name="scores_corner_radius">10dp</dimen>
+
 </resources>
 
 
